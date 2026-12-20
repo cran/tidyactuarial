@@ -5,7 +5,7 @@
 \alias{mortality_colombia_tables}
 \title{Colombian mortality tables}
 \format{
-A tibble with 12 variables:
+A tibble with 546 rows and 12 variables:
 \describe{
   \item{table_id}{Mortality table identifier.}
   \item{sex}{Sex category, typically \code{"male"} or \code{"female"}.}
@@ -39,6 +39,16 @@ examples. The dataset includes regulatory and pedagogical mortality tables
 used in Colombian actuarial applications.
 }
 \details{
+Since version 0.2.2 the dataset contains three tables, each by sex:
+\code{RV08_Rentistas_2005_2008} (SFC Resolution 1555 of 2010),
+\code{Asegurados_1998_2003} (SFC Resolution 1112 of 2007) and
+\code{BEPS_2014} (SFC Resolution 0110 of 2014). Version 0.2.1 also
+shipped \code{Asegurados_1984_1988}, \code{Mortalidad_invalidos_1980_1989}
+and \code{Rentistas_RV89_ISS_1980_1989}; those rows were damaged during
+extraction (missing ages, increasing \code{lx}, spurious zero \code{qx})
+and were withdrawn. They will return only after verification against the
+original resolutions.
+
 The dataset is intended for actuarial examples involving Colombian mortality
 tables, survival probabilities, life annuities, life insurance present values,
 and validation of life-table calculations.

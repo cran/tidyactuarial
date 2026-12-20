@@ -7,6 +7,12 @@
     if (is.na(j) || lt$lx[j] <= 0)
       stop("Issue ages must have positive `lx`.", call. = FALSE)
     counts <- lt$lx[seq.int(j, nrow(lt))]
+    # A terminal p = 0 (or q = 1) declares extinction within the final year,
+    # the same closure used by insurance_x(); a bare open lx column does not.
+    last <- nrow(lt)
+    closes <- (("px" %in% names(lt)) && isTRUE(lt$px[last] == 0)) ||
+      (("qx" %in% names(lt)) && isTRUE(lt$qx[last] == 1))
+    if (closes && counts[length(counts)] > 0) counts <- c(counts, 0)
     horizon <- length(counts) - 1L
     extinct <- which(counts == 0)
     extinct <- if (length(extinct)) extinct[1L] - 1L else Inf
@@ -79,4 +85,26 @@
   basis<-.interest_basis(i_type,i,m)
   if (survival == -Inf) return(0)
   .cash_flow_value(benefit,survival-basis$growth*(h+n))
+}
+
+# A final row declaring p = 0 (or q = 1) with positive lx closes the table:
+# append the implied extinct age l(omega + 1) = 0 so that annuities, premiums
+# and reserves use the same terminal year as insurance_xy() and annuity_x().
+# A bare open lx column is returned unchanged.
+.two_life_close_table <- function(lt) {
+  lt <- lt[order(lt$x), , drop = FALSE]
+  last <- nrow(lt)
+  closes <- (("px" %in% names(lt)) && isTRUE(lt$px[last] == 0)) ||
+    (("qx" %in% names(lt)) && isTRUE(lt$qx[last] == 1))
+  if (!closes || !isTRUE(lt$lx[last] > 0)) return(lt)
+  kept <- attributes(lt)
+  kept <- kept[setdiff(names(kept), c("names", "row.names", "class"))]
+  extra <- lt[last, , drop = FALSE]
+  for (column in names(extra)) extra[[column]] <- extra[[column]][NA_integer_]
+  extra$x <- lt$x[last] + 1
+  extra$lx <- 0
+  out <- rbind(lt, extra)
+  rownames(out) <- NULL
+  for (a in names(kept)) attr(out, a) <- kept[[a]]
+  out
 }

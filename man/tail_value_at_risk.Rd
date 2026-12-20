@@ -25,7 +25,15 @@ a probability atom at v to the upper tail.
 \details{
 An aggregate distribution with unresolved probability mass cannot
   yield exact TVaR, even when its VaR is known: the missing loss
-  expectation is not assumed to be zero. For continuous severity families
+  expectation is not assumed to be zero. For Panjer and convolution grids
+  the omitted tail's first moment is recovered exactly as
+  E[S] - sum(s f(s)), with E[S] from the model, so TVaR is exact whenever
+  VaR lies on the retained grid. That subtraction carries a rounding
+  error of order sqrt(n) * eps * E[S] on an n-point grid, which does not
+  shrink with the tail; a level whose TVaR it would perturb by more than
+  a relative 1e-6 is refused. Finite masses are evaluated in the
+  equivalent form v + E[(X-v)+]/(1-p), which avoids cancellation in
+  F(v) - p at extreme levels. For continuous severity families
   with implemented stop-loss formulas, TVaR = VaR + E[(X-VaR)+]/(1-p).
 }
 \examples{

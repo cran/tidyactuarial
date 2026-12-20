@@ -441,6 +441,11 @@ reserve_xy <- function(
     stop("`lt` must be one life table or a list of two.", call. = FALSE)
   }
 
+  # Whole-life horizons include the final year of a declared closure.
+  table_x <- .two_life_close_table(table_x)
+  table_y <- .two_life_close_table(table_y)
+  table_use <- if (is.data.frame(lt)) table_x else list(table_x, table_y)
+
   if (!x %in% table_x$x) stop("`x` is absent from the first table.", call. = FALSE)
   if (!y %in% table_y$x) stop("`y` is absent from the second table.", call. = FALSE)
 

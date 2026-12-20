@@ -19,3 +19,27 @@ License: Creative Commons Attribution 4.0 International.
   https://creativecommons.org/licenses/by/4.0/
 Changes: selected tables, renamed fields and normalized interval punctuation.
   Numeric values and the original open intervals are retained.
+
+Data: mortality_regions_mx
+Copyright: United Nations, Department of Economic and Social Affairs,
+  Population Division (2024).
+Source: World Population Prospects 2024, single-age central death rates,
+  object mx1dt of the official R package wpp2024 version 1.1-3.
+  https://github.com/PPgp/wpp2024
+License: Creative Commons Attribution 3.0 IGO.
+  https://creativecommons.org/licenses/by/3.0/igo/
+Changes: selected areas and years, long format, added geographic labels
+  and an open-interval flag. Rates are retained as published.
+  No endorsement by the United Nations is implied.
+
+Data: mortality_world_sample_2015_2023, mortality_world_sample_2023
+Copyright: United Nations, Department of Economic and Social Affairs,
+  Population Division (2024).
+Source: World Population Prospects 2024, single-age central death rates.
+  https://population.un.org/wpp/
+License: Creative Commons Attribution 3.0 IGO.
+  https://creativecommons.org/licenses/by/3.0/igo/
+Changes: selected countries and years 2015-2023, long format, added
+  geographic and period labels. qx, px, lx and dx are derived from the
+  published mx as documented in the help pages (a = 0.5, qx = 1 at age 100).
+  No endorsement by the United Nations is implied.

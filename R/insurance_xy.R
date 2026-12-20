@@ -87,7 +87,10 @@
 #'
 #' Whole-life valuation requires observed mortality through extinction of the
 #' selected status: at least one marginal must reach zero within the joint
-#' horizon, and both must reach zero for last-survivor insurance. An open
+#' horizon, and both must reach zero for last-survivor insurance. A marginal
+#' whose final row declares \code{px = 0} or \code{qx = 1} (as
+#' \code{soa08lt} and \code{lifetable(close = TRUE)} do) reaches zero one
+#' year after its last age, the same closure used by \code{insurance_x}. An open
 #' table cannot imply a terminal death or maturity benefit. Use an explicit
 #' term or endowment for the observed horizon, or extend the table.
 #' No missing annual interval of an open marginal table is extrapolated.

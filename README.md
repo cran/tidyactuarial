@@ -4,10 +4,22 @@
 
 `tidyactuarial` provides tools for financial mathematics, life contingencies, and collective risk in R. The package is designed so that the actuarial model remains visible: formulas, timing conventions, mortality assumptions, and valuation dates come first; computation is then used to reproduce, audit, and scale the calculation.
 
-The current stable release is **tidyactuarial 0.2.0**, published on CRAN
-on October 25, 2026. This repository and its reference website document
-the released features, including collective risk, insurance coverage,
-aggregate loss distributions, and tail risk measures.
+This is **tidyactuarial 0.2.2**. This repository and its reference website
+document the released features,
+including collective risk, insurance coverage, aggregate loss distributions,
+tail risk measures, and multiple-life valuation.
+
+## Companion book
+
+*Matemática actuarial con R y tidyactuarial* is a Spanish-language textbook
+built around this package. Volume 1 (*Teoría del interés*, chapters 1–8)
+covers interest rates, equations of value, annuities, loan amortization,
+bonds, duration, convexity, immunization, and spot and forward curves, with
+every calculation reproduced in R using pipes and `tidyactuarial`.
+
+Read it online: <https://julianfajardo1908.github.io/libro-tidyactuarial/>
+
+The book text is licensed under CC BY-NC-ND 4.0 and its code under MIT.
 
 ## Installation
 

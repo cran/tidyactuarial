@@ -1,3 +1,56 @@
+# tidyactuarial 0.2.2
+
+## Bug fixes
+
+* `insurance_xy()`, `premium_xy()` and `reserve_xy()` now value whole-life
+  contracts when a marginal table declares its own closure with a final
+  `px = 0` or `qx = 1`, as `soa08lt` and `lifetable(close = TRUE)` do.
+  This is the same closure already used by `insurance_x()`; previously the
+  joint and last-survivor whole-life calculations stopped with an
+  "extinction" error on the package's own illustrative table. Tables given
+  only as an open `lx` column are still refused, as before.
+* `annuity_xy()` with `n = Inf` now includes the final year of such a
+  declared closure, as an explicit `lx = 0` row would. It previously stopped
+  one year early: an annuity-due at the terminal age was 0 for two living
+  lives, `A = 1 - d * a-due` failed on closed tables with a material terminal
+  `lx`, `premium_xy()` was overstated and `reserve_xy()` fell to 0 one year
+  before a certain death benefit. Results for `soa08lt` change only beyond
+  the tenth significant digit; tables built with `lifetable(close = TRUE)`
+  at moderate ages change materially.
+* `tail_value_at_risk()` and `stop_loss_premium()` now work on Panjer and
+  convolution grids whose upper tail was cut at `tol`. The first moment of
+  the omitted tail is recovered as E[S] - sum(s f(s)), with E[S] from the
+  model, and the result is labelled `"aggregate_grid_exact_tail_moment"`.
+  That subtraction carries a rounding error of order sqrt(n) * eps * E[S]
+  that does not shrink with the tail, so a result it would perturb by more
+  than a relative 1e-6 (a retention at or near the grid limit, or a level
+  extremely close to one) is refused instead of being returned inexact.
+  Retentions above the retained grid, FFT grids and models without a
+  finite mean still refuse, as before.
+* `tail_value_at_risk()` on finite masses (samples, discrete severities and
+  aggregate grids) now uses the equivalent form v + E[(X - v)+] / (1 - p).
+  The previous form lost accuracy through cancellation in F(v) - p at
+  extreme levels (relative error 3e-5 at p = 1 - 1e-12 on a two-point law).
+
+## Requirements
+
+* The minimum R version is now 4.2.0. `ggplot2`, a hard dependency, now
+  requires R >= 4.2.0 through `S7`, so R 4.1 could no longer install the
+  package; the CI minimum-version job is updated to match.
+
+## Data
+
+* `mortality_colombia_tables`: the tables `Asegurados_1984_1988`,
+  `Mortalidad_invalidos_1980_1989` and `Rentistas_RV89_ISS_1980_1989` were
+  damaged in 0.2.1 (missing ages, increasing `lx`, spurious zero `qx`) and
+  have been withdrawn. `RV08_Rentistas_2005_2008`, `Asegurados_1998_2003`
+  and `BEPS_2014` are unchanged and now covered by an integrity test.
+  Code that filtered the withdrawn tables will return zero rows.
+* New `mortality_regions_mx`: official UN WPP 2024 single-age central death
+  rates for the 95 areas of `mortality_regions`, by sex, for 2019 and 2021.
+  With the 2023 rates already in `mortality_regions`, they compare
+  mortality before, during and after COVID-19.
+
 # tidyactuarial 0.2.1
 
 * Add `mortality_regions`: selected 2023 period life tables from UN WPP

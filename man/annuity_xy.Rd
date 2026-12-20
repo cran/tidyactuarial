@@ -51,7 +51,9 @@ according to the survival state of the two lives. Weights may be signed;
 an expected payment is then a benefit weight, not necessarily a probability.}
 
 \item{n}{Term in years. Use \code{Inf} for the maximum horizon allowed by
-the life tables. For exact k-thly valuation
+the life tables. A table whose final row declares \code{px = 0} or
+\code{qx = 1} closes one year after its last age, as in
+\code{insurance_xy}. For exact k-thly valuation
 (\code{woolhouse = "none"}), fractional terms are allowed when
 \code{n * k} is an integer. Woolhouse approximations require an integer
 number of years.}
